@@ -42,7 +42,7 @@
 - Produces: workspace のパッケージ名 `api`・`web`（`pnpm-workspace.yaml` の `packages: [api, web]`）。ルートのスクリプト名 `dev`・`lint`・`format`・`typecheck`・`test`（中身は後のタスクで入れる）
 
 - [ ] **Step 1:** `mise.toml` に `[tools]` `node = "26"`、`pnpm = "12.30.1"` を書く
-- [ ] **Step 2:** ルート `package.json`: `"private": true`、`"type": "module"`、`"packageManager": "pnpm@12.30.1"`、`"engines": { "node": ">=26 <27" }`。`pnpm-workspace.yaml` に `engineStrict: true`（pnpm 12 は `.npmrc` の `engine-strict` を読まない）
+- [ ] **Step 2:** ルート `package.json`: `"private": true`、`"type": "module"`、`"packageManager": "pnpm@12.30.1"`、`"engines": { "node": ">=26 <27", "pnpm": ">=12" }`（古い pnpm は yaml の engineStrict を読まないため pnpm の版も確認する）。`pnpm-workspace.yaml` に `engineStrict: true`（pnpm 12 は `.npmrc` の `engine-strict` を読まない）
 - [ ] **Step 3:** `.gitignore` に `node_modules/`、`dist/`、`.env`、`certificates/`、`*.tsbuildinfo` を足す
 - [ ] **Step 4: 確かめる**
 
