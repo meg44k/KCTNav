@@ -7,7 +7,8 @@ services:
       POSTGRES_PASSWORD: kctnav
       POSTGRES_DB: kctnav
     ports:
-      - "${DB_PORT:-5432}:5432"
+      # 開発用のパスワードは弱いので、この PC からだけ接続できるようにする
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
     volumes:
       # PostgreSQL 18 からは /var/lib/postgresql/data ではなく、この階層にマウントする
       - db-data:/var/lib/postgresql
