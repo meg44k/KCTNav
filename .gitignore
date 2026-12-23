@@ -62,9 +62,5 @@ $RECYCLE.BIN/
 
 # End of https://www.toptal.com/developers/gitignore/api/macos,windows
 
-# 親ディレクトリとして、子ディレクトリのfrontendとbackendを除外する
-frontend
-backend
-
 # 元資料はgitで管理せず、個別に共有する
 docs/materials/
