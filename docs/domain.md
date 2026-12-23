@@ -60,6 +60,31 @@
 | 管理者 | 編集者のアカウントや、直せる範囲を設定する人 |
 | 担当 | 場所に結び付く先生や職員。場所の任意の項目で、名前で検索できる |
 
+## コードでの名前
+
+用語とデータベースの表の対応。2026年12月23日に決めたもの。
+
+| 用語 | 表 |
+| --- | --- |
+| 建物 | `buildings` |
+| 形の箱 | `building_boxes` |
+| 階（床の高さは `elevation_m`） | `floors` |
+| 渡り廊下（描く用） | `bridges` |
+| 点 | `nodes`（出入口は種類 `entrance`） |
+| 線 | `edges`（渡り廊下の道順は種類 `bridge`） |
+| 場所 | `places` |
+| 場所の種類 | `place_types` |
+| 担当 | `staff` |
+| 場所と点の対応 | `place_nodes` |
+| 場所と担当の対応 | `place_staff` |
+| 目的地QRコード | `qr_codes` |
+| 変更の記録 | `change_logs` |
+| アカウント | Better Auth の表（`user` など）をそのまま使う |
+
+- データベースの表と列は `snake_case`、表の名前は複数形。TypeScript では `camelCase`（`elevation_m` → `elevationM`）
+- 単位のある数値は、名前の最後に単位を付ける（`_m` はメートル）
+- 担当は先生と職員の両方を含むので `teachers` ではなく `staff`。点は座標の「点」と紛らわしくないよう、道順の計算でよく使う言葉の `nodes`
+
 ## 概念と関係
 
 ```
