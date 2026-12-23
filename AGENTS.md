@@ -17,6 +17,8 @@ AIコーディングエージェント向けの指示ファイルです。作業
 | 部分 | 使うもの |
 | --- | --- |
 | 言語 | TypeScript |
+| 実行環境 | Node.js v26（LTS。サポートは2029年4月まで） |
+| パッケージ管理 | pnpm（workspace で `web/` と `api/` を管理） |
 | 画面 | Vite＋React |
 | API | Hono |
 | データベース | PostgreSQL |
@@ -26,6 +28,7 @@ AIコーディングエージェント向けの指示ファイルです。作業
 | 見た目 | Tailwind CSS＋shadcn |
 | 整形とチェック | Biome |
 | テスト | Vitest（単体）、Playwright（E2E） |
+| デプロイ先 | **未定**（中間レビューの前に決める。それまではローカル環境で開発する） |
 
 - **オンプレ（学校のサーバー）にも移せること**: クラウドのサービス独自の機能（Vercel専用の機能、DBサービス独自のログイン機能など）に頼らない。Dockerでも動く形を保つ
 - MapLibre を Vite で使うには worker の設定が要る（`optimizeDeps.exclude` と `setWorkerUrl`）
