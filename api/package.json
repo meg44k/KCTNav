@@ -6,16 +6,22 @@
     ".": "./src/app.ts"
   },
   "scripts": {
-    "dev": "node --watch --env-file-if-exists=.env src/index.ts",
+    "dev": "node --watch --env-file-if-exists=../.env --env-file-if-exists=.env src/index.ts",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node --env-file-if-exists=../.env --env-file-if-exists=.env src/db/migrate.ts"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.13",
-    "hono": "^5.0.5"
+    "drizzle-orm": "1.0.0-rc.6",
+    "hono": "^5.0.5",
+    "pg": "^8.23.1"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "drizzle-kit": "1.0.0-rc.6",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   }
