@@ -5,7 +5,7 @@ AIコーディングエージェント向けの指示ファイルです。作業
 ## プロジェクト概要
 
 - **KCTNav（北九州高専ナビ）**: 北九州高専向けのWebアプリケーション
-- 開発コマンド: **未定**
+- 開発コマンド: `pnpm dev`（起動）・`pnpm lint`・`pnpm format`・`pnpm typecheck`・`pnpm test`。準備の手順は `README.md`
 - 前身: 高専祭用のナビアプリ「KCTFestNav」（コードは `../KCTFestNav`）を学校全般向けにするもの。コンセプトは引き継ぐが、技術スタックは変えてよい
 - 体制: 開発者2人（役割分担は未定）
 - 目標: 2027年1月中旬（中間レビュー）までにMVPをほぼ完成させ、その後は機能追加と実利用での課題収集。詳細な計画は進めながら決める
@@ -43,8 +43,11 @@ KCTNav/
 ├── README.md
 ├── docs/               # 要求定義などのドキュメント
 │   └── materials/      # 元資料（git 管理外・個別に共有）
-├── web/                # 画面（Vite＋React）※これから作る
-└── api/                # API（Hono）※これから作る
+├── web/                # 画面（Vite＋React）
+├── api/                # API（Hono）
+├── scripts/            # 開発用のスクリプト（HTTPS の証明書）
+├── docker-compose.yml  # 開発用の PostgreSQL
+└── package.json        # まとめのコマンド（版の指定は mise.toml にも）
 ```
 
 ## ドキュメント
