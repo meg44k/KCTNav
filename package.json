@@ -7,13 +7,14 @@
     "pnpm": ">=12"
   },
   "scripts": {
-    "dev": "docker compose up -d --wait && pnpm --filter api db:migrate && pnpm -r --parallel dev",
+    "dev": "docker compose up -d --wait && pnpm --filter api db:migrate && pnpm --filter api db:seed && pnpm -r --parallel dev",
     "lint": "biome check .",
     "format": "biome format --write .",
     "typecheck": "pnpm -r typecheck",
     "test": "docker compose up -d --wait && pnpm -r test",
     "db:generate": "pnpm --filter api db:generate",
-    "db:migrate": "pnpm --filter api db:migrate"
+    "db:migrate": "pnpm --filter api db:migrate",
+    "db:seed": "pnpm --filter api db:seed"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.11"
