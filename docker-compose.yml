@@ -1,0 +1,22 @@
+# 開発環境専用。Docker で動かすのは PostgreSQL だけ
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: kctnav
+      POSTGRES_PASSWORD: kctnav
+      POSTGRES_DB: kctnav
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      # PostgreSQL 18 からは /var/lib/postgresql/data ではなく、この階層にマウントする
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      # -h で TCP を確かめる。初回の初期化中の一時サーバーは TCP で待ち受けないので、準備完了と誤判定しない
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "kctnav", "-d", "kctnav"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  db-data:
