@@ -69,5 +69,7 @@ docs/materials/
 node_modules/
 dist/
 .env
+.env.*
+!.env.example
 certificates/
 *.tsbuildinfo

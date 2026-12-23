@@ -2,7 +2,7 @@
 
 ## 開発の始め方
 
-手順は macOS（zsh）向け。Docker（Docker Desktop など）を入れて起動しておく。コマンドはリポジトリの直下で実行する。
+手順は macOS（zsh）向け。Homebrew と Docker（Docker Desktop など）を入れて、Docker は起動しておく。コマンドはリポジトリの直下で実行する。
 
 ### 1. mise を入れる（最初の1回だけ）
 
@@ -69,7 +69,7 @@ docker compose down
 2. このファイルをスマホに入れる（スマホごとに最初の1回だけ）
    - iPhone: AirDrop などで送る → 設定でプロファイルをインストールする（「ダウンロード済みのプロファイル」か「一般 > VPNとデバイス管理」） → **設定 > 一般 > 情報 > 証明書信頼設定** で「KCTNav Dev CA」をオンにする
    - Android: ファイルを送る → 設定 > セキュリティ > 証明書のインストール（CA証明書）。名前や場所は機種によって違う
-3. スマホで `https://<PCのIPアドレス>:5173` を開く。IPアドレスは `pnpm dev` の `[gen-cert] SAN:` の行に出る
+3. `pnpm dev` を起動したときに Vite が出す `Network:` の行の URL（`https://<PCのIPアドレス>:5173/`）を、スマホで開く
 
 - 認証局は開発者の PC ごとに別のもの。スマホには、つなぎたい PC の認証局を入れる
 - `certificates/rootCA-key.pem` は認証局の秘密鍵。**人に送らない・コミットしない**

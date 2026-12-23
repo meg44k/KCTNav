@@ -20,7 +20,8 @@ export default defineConfig({
     https,
     // /api はこのサーバーが中継して API に届ける（ブラウザから見ると同じオリジン）
     proxy: {
-      "/api": "http://localhost:3000",
+      // API は 127.0.0.1 だけで待ち受けるので、localhost ではなく IP で指す
+      "/api": "http://127.0.0.1:3000",
     },
   },
 });
