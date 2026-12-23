@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "bash ../scripts/gen-cert.sh && vite",
     "build": "vite build",
     "typecheck": "tsc --noEmit"
   },
