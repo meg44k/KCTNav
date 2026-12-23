@@ -64,7 +64,7 @@ Expected: engines の不一致でエラーになる
 **Interfaces:**
 - Produces: サービス名 `db`。接続先 `postgres://kctnav:kctnav@localhost:${DB_PORT:-5432}/kctnav`（開発専用の値。`.env.example` に書く）
 
-- [ ] **Step 1:** `docker-compose.yml`: イメージ `postgres:18`、`POSTGRES_USER/PASSWORD/DB` は `kctnav`、ポート `${DB_PORT:-5432}:5432`、名前付きボリューム、`pg_isready` の healthcheck
+- [ ] **Step 1:** `docker-compose.yml`: イメージ `postgres:18`、`POSTGRES_USER/PASSWORD/DB` は `kctnav`、ポート `127.0.0.1:${DB_PORT:-5432}:5432`（手元からだけ開ける）、名前付きボリューム、`pg_isready` の healthcheck
 - [ ] **Step 2:** ルート `.env.example` に `DB_PORT=5432` と、上の接続先をコメントで書く
 - [ ] **Step 3: 確かめる**
 
@@ -74,7 +74,7 @@ Expected: `PostgreSQL 18.` で始まる行
 - [ ] **Step 4: ポートを変えられることを確かめる**
 
 Run: `docker compose down && DB_PORT=55432 docker compose up -d --wait && docker compose port db 5432`
-Expected: `0.0.0.0:55432`。確かめたら `docker compose down`
+Expected: `127.0.0.1:55432`。確かめたら `docker compose down`
 
 - [ ] **Step 5: Commit** `Add: 開発用のPostgreSQL 18をdocker-composeに追加しました`
 
