@@ -14,7 +14,8 @@ services:
       - db-data:/var/lib/postgresql
     healthcheck:
       # -h で TCP を確かめる。初回の初期化中の一時サーバーは TCP で待ち受けないので、準備完了と誤判定しない
-      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "kctnav", "-d", "kctnav"]
+      test:
+        ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "kctnav", "-d", "kctnav"]
       interval: 5s
       timeout: 5s
       retries: 10

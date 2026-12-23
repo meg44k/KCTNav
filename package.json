@@ -5,5 +5,15 @@
   "engines": {
     "node": ">=26 <27",
     "pnpm": ">=12"
+  },
+  "scripts": {
+    "dev": "docker compose up -d --wait && pnpm -r --parallel dev",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11"
   }
 }
