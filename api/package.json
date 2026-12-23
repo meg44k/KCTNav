@@ -1,0 +1,22 @@
+{
+  "name": "api",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/app.ts"
+  },
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=.env src/index.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.13",
+    "hono": "^5.0.5"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

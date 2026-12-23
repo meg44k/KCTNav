@@ -27,7 +27,7 @@
 - 手元ですでに PostgreSQL が 5432 を使っている → `DB_PORT` を `.env` に書けば別のポートで立ち上がる（Task 2）
 - 別の Wi-Fi につないで手元の IP アドレスが変わった → `pnpm dev` のたびに証明書を作り直し、新しい IP が入る。認証局は使い回すので、スマホの再設定は要らない（Task 6）
 - スマホから画面を開いたときも `/api` が届く → Vite を `host: true` で起動し、proxy はサーバー側で API につなぐ（Task 4・6）
-- mise を入れずに別の版の Node.js で `pnpm install` した → `engines` と `engine-strict` でインストールが止まり、理由が表示される（Task 1）
+- mise を入れずに別の版の Node.js で `pnpm install` した → `engines` と `engineStrict` でインストールが止まり、理由が表示される（Task 1）
 - `api/.env` が無い → エラーにならず、既定のポート 3000 で立ち上がる（Task 3）
 
 ---
@@ -35,14 +35,14 @@
 ### Task 1: workspace の土台と版の固定
 
 **Files:**
-- Create: `mise.toml`、`package.json`、`pnpm-workspace.yaml`、`.npmrc`
+- Create: `mise.toml`、`package.json`、`pnpm-workspace.yaml`
 - Modify: `.gitignore`
 
 **Interfaces:**
 - Produces: workspace のパッケージ名 `api`・`web`（`pnpm-workspace.yaml` の `packages: [api, web]`）。ルートのスクリプト名 `dev`・`lint`・`format`・`typecheck`・`test`（中身は後のタスクで入れる）
 
 - [ ] **Step 1:** `mise.toml` に `[tools]` `node = "26"`、`pnpm = "12.30.1"` を書く
-- [ ] **Step 2:** ルート `package.json`: `"private": true`、`"type": "module"`、`"packageManager": "pnpm@12.30.1"`、`"engines": { "node": ">=26 <27" }`。`.npmrc` に `engine-strict=true`
+- [ ] **Step 2:** ルート `package.json`: `"private": true`、`"type": "module"`、`"packageManager": "pnpm@12.30.1"`、`"engines": { "node": ">=26 <27", "pnpm": ">=12" }`（古い pnpm は yaml の engineStrict を読まないため pnpm の版も確認する）。`pnpm-workspace.yaml` に `engineStrict: true`（pnpm 12 は `.npmrc` の `engine-strict` を読まない）
 - [ ] **Step 3:** `.gitignore` に `node_modules/`、`dist/`、`.env`、`certificates/`、`*.tsbuildinfo` を足す
 - [ ] **Step 4: 確かめる**
 
@@ -64,7 +64,7 @@ Expected: engines の不一致でエラーになる
 **Interfaces:**
 - Produces: サービス名 `db`。接続先 `postgres://kctnav:kctnav@localhost:${DB_PORT:-5432}/kctnav`（開発専用の値。`.env.example` に書く）
 
-- [ ] **Step 1:** `docker-compose.yml`: イメージ `postgres:18`、`POSTGRES_USER/PASSWORD/DB` は `kctnav`、ポート `${DB_PORT:-5432}:5432`、名前付きボリューム、`pg_isready` の healthcheck
+- [ ] **Step 1:** `docker-compose.yml`: イメージ `postgres:18`、`POSTGRES_USER/PASSWORD/DB` は `kctnav`、ポート `127.0.0.1:${DB_PORT:-5432}:5432`（手元からだけ開ける）、名前付きボリューム、`pg_isready` の healthcheck
 - [ ] **Step 2:** ルート `.env.example` に `DB_PORT=5432` と、上の接続先をコメントで書く
 - [ ] **Step 3: 確かめる**
 
@@ -74,7 +74,7 @@ Expected: `PostgreSQL 18.` で始まる行
 - [ ] **Step 4: ポートを変えられることを確かめる**
 
 Run: `docker compose down && DB_PORT=55432 docker compose up -d --wait && docker compose port db 5432`
-Expected: `0.0.0.0:55432`。確かめたら `docker compose down`
+Expected: `127.0.0.1:55432`。確かめたら `docker compose down`
 
 - [ ] **Step 5: Commit** `Add: 開発用のPostgreSQL 18をdocker-composeに追加しました`
 

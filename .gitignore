@@ -64,3 +64,12 @@ $RECYCLE.BIN/
 
 # 元資料はgitで管理せず、個別に共有する
 docs/materials/
+
+# Node.js
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+certificates/
+*.tsbuildinfo
