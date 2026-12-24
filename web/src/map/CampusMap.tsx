@@ -76,6 +76,8 @@ export function CampusMap({ buildings }: { buildings: Building[] }) {
         ],
       },
       pitch: PITCH_3D,
+      // 狭い画面では出典が (i) に畳まれるので、常に開いたままにする（地理院タイルの利用規約）
+      attributionControl: { compact: false },
     });
     map.once("load", () => setMap(map));
 
