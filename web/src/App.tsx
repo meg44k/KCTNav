@@ -1,21 +1,33 @@
+import type { Building } from "api";
 import { useEffect, useState } from "react";
 import { api } from "./api.ts";
+import { CampusMap } from "./map/CampusMap.tsx";
+
+type State =
+  | { status: "loading" }
+  | { status: "error" }
+  | { status: "ok"; buildings: Building[] };
 
 export function App() {
-  const [message, setMessage] = useState("");
+  const [state, setState] = useState<State>({ status: "loading" });
 
   useEffect(() => {
-    async function checkHealth() {
+    async function load() {
       try {
-        const res = await api.api.health.$get();
-        // API が止まっていると proxy がエラー応答を返すので、res.ok も見る
-        setMessage(res.ok ? "API: ok" : "API: つながりません");
+        const res = await api.api.buildings.$get();
+        // API が 503 を返したときや、proxy がエラー応答を返したときも失敗にする
+        if (!res.ok) throw new Error(`status ${res.status}`);
+        const { buildings } = await res.json();
+        setState({ status: "ok", buildings });
       } catch {
-        setMessage("API: つながりません");
+        setState({ status: "error" });
       }
     }
-    checkHealth();
+    load();
   }, []);
 
-  return <p>{message}</p>;
+  if (state.status === "loading") return <p className="notice">読み込み中</p>;
+  if (state.status === "error")
+    return <p className="notice">建物のデータを読めませんでした</p>;
+  return <CampusMap buildings={state.buildings} />;
 }
