@@ -40,7 +40,7 @@ API のポート（既定は 3000）を変える場合だけ、`cp api/.env.exam
 pnpm dev
 ```
 
-DB・API・画面がまとめて起動する。https://localhost:5173 を開いて `API: ok` と出れば成功。
+DB・API・画面がまとめて起動する。起動の前に、まだ反映していないマイグレーション（表の変更）を反映し、建物の表が空なら建物の初期データを入れる。https://localhost:5173 を開いて `API: ok` と出れば成功。
 
 この PC のブラウザで証明書の警告が出た場合は、開発用のものなのでそのまま進んでよい。
 
@@ -59,7 +59,20 @@ docker compose down
 | `pnpm lint` | Biome で整形とコードをチェックする |
 | `pnpm format` | Biome で整形する |
 | `pnpm typecheck` | 型をチェックする |
-| `pnpm test` | テストを実行する |
+| `pnpm test` | テストを実行する（Docker の DB にテスト用のデータベース `kctnav_test` を作り直して使う） |
+| `pnpm db:generate` | 表の定義の変更から、マイグレーションの SQL ファイルを作る |
+| `pnpm db:migrate` | まだ反映していないマイグレーションを DB に反映する（`pnpm dev` でも動く） |
+| `pnpm db:seed` | 建物の表が空なら、建物の初期データを入れる（`pnpm dev` でも動く） |
+
+## データベースの表を変える
+
+1. `api/src/db/schema/` の表の定義を直す
+2. `pnpm db:generate` で `api/drizzle/` に SQL ファイルができる。中身を読んで、意図どおりの変更か確かめる
+3. 表の定義と SQL ファイルを一緒にコミットする。もう1人は pull して `pnpm dev` すれば反映される
+
+`drizzle-kit push`（SQL ファイルを作らずに DB を直接変える）は使わない。何を変えたかが残らず、本番に同じ変更を反映できないため。
+
+DB を空からやり直したいときは、`docker compose down -v` でデータごと消してから `pnpm dev` する（初期データ以外は消える）。
 
 ## スマホで試す
 

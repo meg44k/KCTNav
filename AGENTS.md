@@ -5,7 +5,8 @@ AIコーディングエージェント向けの指示ファイルです。作業
 ## プロジェクト概要
 
 - **KCTNav（北九州高専ナビ）**: 北九州高専向けのWebアプリケーション
-- 開発コマンド: `pnpm dev`（起動）・`pnpm lint`・`pnpm format`・`pnpm typecheck`・`pnpm test`。準備の手順は `README.md`
+- 開発コマンド: `pnpm dev`（起動）・`pnpm lint`・`pnpm format`・`pnpm typecheck`・`pnpm test`・`pnpm db:generate`（表の変更からSQLを作る）。準備の手順は `README.md`
+- 表を変えるときは `drizzle-kit push` を使わず、`pnpm db:generate` で SQL ファイルを作ってコミットする（手順は `README.md`）
 - 前身: 高専祭用のナビアプリ「KCTFestNav」（コードは `../KCTFestNav`）を学校全般向けにするもの。コンセプトは引き継ぐが、技術スタックは変えてよい
 - 体制: 開発者2人（役割分担は未定）
 - 目標: 2027年1月中旬（中間レビュー）までにMVPをほぼ完成させ、その後は機能追加と実利用での課題収集。詳細な計画は進めながら決める

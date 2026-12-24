@@ -1,0 +1,687 @@
+{
+  "type": "base",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "c15ecbbc-bf6a-4ba1-b4bc-a6980dae91f8",
+  "prevIds": ["00000000-0000-0000-0000-000000000000"],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "bridges"],
+      "writes": [
+        "s|tbl|public.bridges",
+        "n|tbl|public.bridges",
+        "e|tbl|public.bridges",
+        "n|rel|public.bridges",
+        "n|type|public.bridges",
+        "n|rel|public.bridges_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "building_boxes"],
+      "writes": [
+        "s|tbl|public.building_boxes",
+        "n|tbl|public.building_boxes",
+        "e|tbl|public.building_boxes",
+        "n|rel|public.building_boxes",
+        "n|type|public.building_boxes",
+        "n|rel|public.building_boxes_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "buildings"],
+      "writes": [
+        "s|tbl|public.buildings",
+        "n|tbl|public.buildings",
+        "e|tbl|public.buildings",
+        "n|rel|public.buildings",
+        "n|type|public.buildings",
+        "n|rel|public.buildings_pkey"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": ["table", "public", "floors"],
+      "writes": [
+        "s|tbl|public.floors",
+        "n|tbl|public.floors",
+        "e|tbl|public.floors",
+        "n|rel|public.floors",
+        "n|type|public.floors",
+        "n|rel|public.floors_pkey",
+        "n|rel|public.floors_building_id_level_unique"
+      ],
+      "reads": ["n|sch|public"]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "bridges"],
+      "writes": [
+        "s|fk|public.bridges.bridges_from_floor_id_floors_id_fkey",
+        "n|fk|public.bridges.bridges_from_floor_id_floors_id_fkey",
+        "e|fk|public.bridges.bridges_from_floor_id_floors_id_fkey",
+        "n|con|public.bridges.bridges_from_floor_id_floors_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.bridges",
+        "n|sch|public",
+        "n|tbl|public.floors",
+        "n|sch|public",
+        "n|col|public.bridges.from_floor_id",
+        "n|col|public.floors.id",
+        "e|uniqueness|public.floors.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "bridges"],
+      "writes": [
+        "s|fk|public.bridges.bridges_to_floor_id_floors_id_fkey",
+        "n|fk|public.bridges.bridges_to_floor_id_floors_id_fkey",
+        "e|fk|public.bridges.bridges_to_floor_id_floors_id_fkey",
+        "n|con|public.bridges.bridges_to_floor_id_floors_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.bridges",
+        "n|sch|public",
+        "n|tbl|public.floors",
+        "n|sch|public",
+        "n|col|public.bridges.to_floor_id",
+        "n|col|public.floors.id",
+        "e|uniqueness|public.floors.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "building_boxes"],
+      "writes": [
+        "s|fk|public.building_boxes.building_boxes_building_id_buildings_id_fkey",
+        "n|fk|public.building_boxes.building_boxes_building_id_buildings_id_fkey",
+        "e|fk|public.building_boxes.building_boxes_building_id_buildings_id_fkey",
+        "n|con|public.building_boxes.building_boxes_building_id_buildings_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.building_boxes",
+        "n|sch|public",
+        "n|tbl|public.buildings",
+        "n|sch|public",
+        "n|col|public.building_boxes.building_id",
+        "n|col|public.buildings.id",
+        "e|uniqueness|public.buildings.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "building_boxes"],
+      "writes": [
+        "s|fk|public.building_boxes.building_boxes_bottom_level_fkey",
+        "n|fk|public.building_boxes.building_boxes_bottom_level_fkey",
+        "e|fk|public.building_boxes.building_boxes_bottom_level_fkey",
+        "n|con|public.building_boxes.building_boxes_bottom_level_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.building_boxes",
+        "n|sch|public",
+        "n|tbl|public.floors",
+        "n|sch|public",
+        "n|col|public.building_boxes.building_id",
+        "n|col|public.building_boxes.bottom_level",
+        "n|col|public.floors.building_id",
+        "n|col|public.floors.level",
+        "e|uniqueness|public.floors.building_id.level"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "building_boxes"],
+      "writes": [
+        "s|fk|public.building_boxes.building_boxes_top_level_fkey",
+        "n|fk|public.building_boxes.building_boxes_top_level_fkey",
+        "e|fk|public.building_boxes.building_boxes_top_level_fkey",
+        "n|con|public.building_boxes.building_boxes_top_level_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.building_boxes",
+        "n|sch|public",
+        "n|tbl|public.floors",
+        "n|sch|public",
+        "n|col|public.building_boxes.building_id",
+        "n|col|public.building_boxes.top_level",
+        "n|col|public.floors.building_id",
+        "n|col|public.floors.level",
+        "e|uniqueness|public.floors.building_id.level"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": ["table", "public", "floors"],
+      "writes": [
+        "s|fk|public.floors.floors_building_id_buildings_id_fkey",
+        "n|fk|public.floors.floors_building_id_buildings_id_fkey",
+        "e|fk|public.floors.floors_building_id_buildings_id_fkey",
+        "n|con|public.floors.floors_building_id_buildings_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.floors",
+        "n|sch|public",
+        "n|tbl|public.buildings",
+        "n|sch|public",
+        "n|col|public.floors.building_id",
+        "n|col|public.buildings.id",
+        "e|uniqueness|public.buildings.id"
+      ]
+    }
+  ],
+  "ddl": [
+    {
+      "schema": "public",
+      "name": "bridges",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "building_boxes",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "buildings",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "floors",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "table": "bridges",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "bridges_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "bridges",
+      "name": "from_floor_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "bridges",
+      "name": "to_floor_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "bridges",
+      "name": "outline",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "bridges",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "bridges",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "building_boxes",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "building_boxes_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "building_boxes",
+      "name": "building_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "building_boxes",
+      "name": "outline",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "building_boxes",
+      "name": "bottom_level",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "building_boxes",
+      "name": "top_level",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "building_boxes",
+      "name": "roof_elevation_m",
+      "type": "double precision",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "building_boxes",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "building_boxes",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "buildings",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "buildings_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "buildings",
+      "name": "name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "buildings",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "buildings",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "floors",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "floors_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "floors",
+      "name": "building_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "floors",
+      "name": "level",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "floors",
+      "name": "elevation_m",
+      "type": "double precision",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "floors",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "floors",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "bridges",
+      "name": "bridges_from_floor_id_floors_id_fkey",
+      "nameExplicit": false,
+      "columns": ["from_floor_id"],
+      "schemaTo": "public",
+      "tableTo": "floors",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "RESTRICT",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "bridges",
+      "name": "bridges_to_floor_id_floors_id_fkey",
+      "nameExplicit": false,
+      "columns": ["to_floor_id"],
+      "schemaTo": "public",
+      "tableTo": "floors",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "RESTRICT",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "building_boxes",
+      "name": "building_boxes_building_id_buildings_id_fkey",
+      "nameExplicit": false,
+      "columns": ["building_id"],
+      "schemaTo": "public",
+      "tableTo": "buildings",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "building_boxes",
+      "name": "building_boxes_bottom_level_fkey",
+      "nameExplicit": true,
+      "columns": ["building_id", "bottom_level"],
+      "schemaTo": "public",
+      "tableTo": "floors",
+      "columnsTo": ["building_id", "level"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "building_boxes",
+      "name": "building_boxes_top_level_fkey",
+      "nameExplicit": true,
+      "columns": ["building_id", "top_level"],
+      "schemaTo": "public",
+      "tableTo": "floors",
+      "columnsTo": ["building_id", "level"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "floors",
+      "name": "floors_building_id_buildings_id_fkey",
+      "nameExplicit": false,
+      "columns": ["building_id"],
+      "schemaTo": "public",
+      "tableTo": "buildings",
+      "columnsTo": ["id"],
+      "onUpdate": "NO ACTION",
+      "onDelete": "RESTRICT",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "bridges",
+      "name": "bridges_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "building_boxes",
+      "name": "building_boxes_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "buildings",
+      "name": "buildings_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "floors",
+      "name": "floors_pkey",
+      "columns": ["id"],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "floors",
+      "name": "floors_building_id_level_unique",
+      "nameExplicit": false,
+      "columns": ["building_id", "level"],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "bridges",
+      "name": "bridges_different_floors",
+      "value": "\"from_floor_id\" <> \"to_floor_id\"",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "building_boxes",
+      "name": "building_boxes_levels_order",
+      "value": "\"bottom_level\" <= \"top_level\"",
+      "entityType": "checks"
+    }
+  ]
+}
